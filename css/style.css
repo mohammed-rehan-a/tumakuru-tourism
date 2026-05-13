@@ -1,0 +1,232 @@
+:root {
+  --gold: #C8963E;
+  --gold-light: #E8B96A;
+  --saffron: #F4831F;
+  --deep: #1A1208;
+  --earth: #2C1F0A;
+  --cream: #FDF6E3;
+  --sage: #6B7C5C;
+  --muted: #8B7355;
+  --card-bg: #FFFBF2;
+  --border: rgba(200,150,62,0.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--deep); overflow-x:hidden; }
+
+/* ── NAVBAR ── */
+.navbar { background:rgba(26,18,8,0.97); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:0.85rem 0; z-index:1000; }
+.navbar-brand { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--gold)!important; }
+.navbar-brand span { color:var(--cream); font-weight:300; }
+.nav-link { color:rgba(253,246,227,0.75)!important; font-size:0.8rem; font-weight:500; letter-spacing:0.07em; text-transform:uppercase; padding:0.4rem 0.8rem!important; transition:color .3s; }
+.nav-link:hover { color:var(--gold)!important; }
+.nav-cta { background:var(--gold); color:var(--deep)!important; border-radius:2px; padding:0.4rem 1.1rem!important; font-weight:700; }
+.nav-cta:hover { background:var(--gold-light); }
+.navbar-toggler { border-color:var(--gold); }
+.navbar-toggler-icon { filter:invert(1); }
+
+/* ── HERO ── */
+#hero { min-height:100vh; background:linear-gradient(160deg,#1A1208 0%,#2C1F0A 40%,#3D2B10 70%,#1A1208 100%); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.hero-pattern { position:absolute; inset:0; background-image:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(200,150,62,.08) 0%,transparent 70%),repeating-linear-gradient(60deg,transparent,transparent 40px,rgba(200,150,62,.03) 40px,rgba(200,150,62,.03) 41px),repeating-linear-gradient(-60deg,transparent,transparent 40px,rgba(200,150,62,.03) 40px,rgba(200,150,62,.03) 41px); }
+.hero-mandala { position:absolute; width:700px; height:700px; border-radius:50%; border:1px solid rgba(200,150,62,.08); top:50%; left:50%; transform:translate(-50%,-50%); animation:slowRotate 40s linear infinite; }
+.hero-mandala::before { content:''; position:absolute; inset:20px; border-radius:50%; border:1px solid rgba(200,150,62,.12); }
+.hero-mandala::after { content:''; position:absolute; inset:60px; border-radius:50%; border:1px solid rgba(200,150,62,.06); }
+@keyframes slowRotate { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+.hero-content { text-align:center; position:relative; z-index:2; padding:2rem; }
+.hero-tag { display:inline-block; font-size:.68rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); border:1px solid var(--border); padding:.4rem 1.5rem; margin-bottom:2rem; animation:fadeUp .8s ease both; }
+.hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3.5rem,10vw,8rem); font-weight:300; color:var(--cream); line-height:.9; letter-spacing:-.02em; margin-bottom:.4rem; animation:fadeUp .9s .1s ease both; }
+.hero-title em { color:var(--gold); font-style:italic; display:block; }
+.hero-subtitle { font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2.5vw,1.4rem); color:rgba(253,246,227,.45); font-weight:300; letter-spacing:.15em; margin-bottom:2rem; animation:fadeUp 1s .2s ease both; }
+.hero-desc { max-width:530px; margin:0 auto 2.5rem; font-size:.95rem; color:rgba(253,246,227,.6); line-height:1.75; font-weight:300; animation:fadeUp 1s .3s ease both; }
+.hero-buttons { animation:fadeUp 1s .4s ease both; }
+.hero-stats { display:flex; gap:3rem; justify-content:center; margin-top:3rem; animation:fadeUp 1s .5s ease both; flex-wrap:wrap; }
+.stat { text-align:center; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:700; color:var(--gold); display:block; }
+.stat-label { font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(253,246,227,.4); }
+.hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); text-align:center; animation:fadeUp 1.2s .6s ease both; }
+.scroll-line { width:1px; height:50px; background:linear-gradient(to bottom,transparent,var(--gold)); margin:0 auto .5rem; animation:scrollPulse 2s ease-in-out infinite; }
+.scroll-text { font-size:.63rem; letter-spacing:.25em; color:var(--gold); text-transform:uppercase; }
+@keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── BUTTONS ── */
+.btn-gold { background:var(--gold); color:var(--deep); border:none; padding:.85rem 2.2rem; font-size:.8rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border-radius:2px; transition:all .3s; }
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 28px rgba(200,150,62,.4); color:var(--deep); }
+.btn-outline-gold { background:transparent; color:var(--gold); border:1px solid var(--gold); padding:.85rem 2.2rem; font-size:.8rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; border-radius:2px; transition:all .3s; }
+.btn-outline-gold:hover { background:rgba(200,150,62,.1); transform:translateY(-2px); color:var(--gold); }
+
+/* ── SECTIONS ── */
+section { padding:7rem 0; }
+.section-header { text-align:center; margin-bottom:4rem; }
+.section-tag { display:inline-block; font-size:.63rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; padding:.3rem 1rem; border:1px solid var(--border); }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:300; line-height:1.1; color:var(--cream); }
+.section-title em { color:var(--gold); font-style:italic; }
+.section-line { width:55px; height:1px; background:var(--gold); margin:1.3rem auto 0; }
+.text-muted-light { color:rgba(253,246,227,.6); line-height:1.85; font-weight:300; }
+
+/* ── ABOUT ── */
+#about { background:var(--deep); }
+.about-card { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:3px; padding:1.8rem; text-align:center; transition:all .4s; }
+.about-card:hover { background:rgba(200,150,62,.06); transform:translateY(-4px); border-color:var(--gold); }
+.about-card i { font-size:1.6rem; color:var(--gold); margin-bottom:.8rem; display:block; }
+.about-card h5 { color:var(--cream); font-family:'Cormorant Garamond',serif; font-size:1.15rem; margin-bottom:.4rem; }
+.about-card p { font-size:.82rem; color:rgba(253,246,227,.5); margin:0; line-height:1.6; }
+
+/* ── PLACES CONTROLS ── */
+.places-controls { margin-bottom:2.5rem; display:flex; flex-direction:column; align-items:center; gap:1.2rem; }
+.search-wrapper { position:relative; width:100%; max-width:400px; }
+.search-bar { background:rgba(26,18,8,.08); border:1px solid var(--border); border-radius:3px; padding:.7rem 2.5rem .7rem 1.1rem; color:var(--deep); width:100%; font-family:'DM Sans',sans-serif; font-size:.88rem; transition:border-color .3s; }
+.search-bar::placeholder { color:var(--muted); }
+.search-bar:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,150,62,.1); }
+.search-wrapper i { position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:var(--gold); pointer-events:none; font-size:.82rem; }
+.filter-bar { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; }
+.filter-btn { background:transparent; border:1px solid var(--border); color:var(--muted); padding:.4rem 1.1rem; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; border-radius:2px; cursor:pointer; transition:all .3s; font-family:'DM Sans',sans-serif; }
+.filter-btn:hover,.filter-btn.active { background:var(--gold); border-color:var(--gold); color:var(--deep); font-weight:700; }
+.sort-select { background:transparent; border:1px solid var(--border); color:var(--muted); padding:.4rem 1rem; font-size:.75rem; border-radius:2px; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.sort-select:focus { outline:none; border-color:var(--gold); }
+
+/* ── PLACE CARDS ── */
+.place-card { background:var(--card-bg); border:1px solid var(--border); border-radius:3px; overflow:hidden; transition:all .4s; height:100%; cursor:pointer; }
+.place-card:hover { transform:translateY(-5px); box-shadow:0 18px 45px rgba(44,31,10,.12); border-color:var(--gold); }
+.place-img { height:195px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; position:relative; overflow:hidden; }
+.place-badge { position:absolute; top:.9rem; right:.9rem; background:var(--gold); color:var(--deep); font-size:.58rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.22rem .65rem; border-radius:2px; }
+.place-body { padding:1.4rem; }
+.place-category { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; }
+.place-name { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--deep); margin-bottom:.45rem; line-height:1.2; }
+.place-desc { font-size:.8rem; color:var(--muted); line-height:1.6; margin-bottom:.9rem; }
+.place-meta { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
+.place-meta span { font-size:.7rem; color:var(--muted); display:flex; align-items:center; gap:.3rem; }
+.place-meta i { color:var(--gold); font-size:.68rem; }
+.stars { color:var(--gold); font-size:.75rem; }
+
+/* ── FOOD ── */
+#food { background:var(--earth); }
+.food-card { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:3px; padding:1.7rem; transition:all .4s; height:100%; }
+.food-card:hover { background:rgba(200,150,62,.08); border-color:var(--gold); transform:translateY(-4px); }
+.food-emoji { font-size:2.4rem; margin-bottom:.9rem; display:block; }
+.food-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--cream); margin-bottom:.45rem; }
+.food-desc { font-size:.8rem; color:rgba(253,246,227,.55); line-height:1.65; }
+.food-tag { display:inline-block; font-size:.58rem; letter-spacing:.15em; text-transform:uppercase; background:rgba(200,150,62,.14); color:var(--gold); padding:.2rem .6rem; border-radius:2px; margin-top:.7rem; }
+.veg-dot { display:inline-block; width:8px; height:8px; background:#4caf50; border-radius:50%; margin-left:.4rem; vertical-align:middle; }
+
+/* ── HOTELS ── */
+.hotel-card { background:var(--card-bg); border:1px solid var(--border); border-radius:3px; padding:1.7rem; transition:all .4s; height:100%; }
+.hotel-card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:0 15px 38px rgba(44,31,10,.1); }
+.hotel-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--deep); margin-bottom:.3rem; }
+.hotel-price { color:var(--gold); font-weight:700; font-size:.95rem; margin-bottom:.5rem; }
+.hotel-badge { display:inline-block; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; background:rgba(200,150,62,.12); color:var(--gold); padding:.2rem .6rem; border-radius:2px; margin-bottom:.8rem; }
+.hotel-desc { font-size:.8rem; color:var(--muted); line-height:1.6; margin-bottom:.9rem; }
+.amenity-tag { display:inline-block; font-size:.65rem; background:rgba(26,18,8,.07); color:var(--muted); padding:.2rem .5rem; border-radius:2px; margin:.15rem; }
+
+/* ── EVENTS ── */
+#events { background:var(--deep); }
+.event-card { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:3px; padding:1.7rem; transition:all .4s; height:100%; }
+.event-card:hover { border-color:var(--gold); background:rgba(200,150,62,.06); transform:translateY(-4px); }
+.event-date { font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+.event-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--cream); margin-bottom:.4rem; }
+.event-location { font-size:.78rem; color:rgba(253,246,227,.45); margin-bottom:.6rem; }
+.event-desc { font-size:.8rem; color:rgba(253,246,227,.55); line-height:1.65; }
+.event-cat { display:inline-block; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; background:rgba(200,150,62,.14); color:var(--gold); padding:.2rem .6rem; border-radius:2px; margin-top:.7rem; }
+
+/* ── ITINERARIES ── */
+.itin-card { background:var(--card-bg); border:1px solid var(--border); border-radius:3px; overflow:hidden; transition:all .4s; height:100%; }
+.itin-card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:0 15px 38px rgba(44,31,10,.1); }
+.itin-header { background:linear-gradient(135deg,var(--earth),var(--deep)); padding:1.5rem; }
+.itin-duration { font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; }
+.itin-name { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--cream); }
+.itin-body { padding:1.4rem; }
+.itin-desc { font-size:.82rem; color:var(--muted); margin-bottom:1rem; line-height:1.65; }
+.day-block { margin-bottom:.9rem; }
+.day-label { font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; font-weight:600; }
+.stop-list { list-style:none; padding:0; margin:0; }
+.stop-item { font-size:.78rem; color:var(--muted); padding:.2rem 0; display:flex; align-items:flex-start; gap:.5rem; }
+.stop-item::before { content:'→'; color:var(--gold); flex-shrink:0; }
+
+/* ── REACH ── */
+#reach { background:var(--deep); }
+.reach-card { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:3px; padding:2.2rem 1.8rem; text-align:center; transition:all .4s; height:100%; }
+.reach-card:hover { border-color:var(--gold); background:rgba(200,150,62,.06); transform:translateY(-4px); }
+.reach-icon { font-size:2.2rem; color:var(--gold); margin-bottom:1rem; display:block; }
+.reach-title { font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--cream); margin-bottom:.7rem; }
+.reach-detail { font-size:.8rem; color:rgba(253,246,227,.55); line-height:1.85; }
+.reach-highlight { color:var(--gold); font-weight:600; }
+
+/* ── TRAVEL INFO ── */
+#travel-info { background:var(--cream); }
+.season-card { border:1px solid var(--border); border-radius:3px; padding:1.8rem 1.4rem; text-align:center; transition:all .3s; background:rgba(255,255,255,.5); }
+.season-card:hover { border-color:var(--gold); }
+.season-emoji { font-size:2.3rem; margin-bottom:.7rem; display:block; }
+.season-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:var(--deep); margin-bottom:.3rem; }
+.season-month { font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+.season-desc { font-size:.78rem; color:var(--muted); line-height:1.6; }
+.tip-list { list-style:none; padding:0; }
+.tip-list li { padding:.8rem 0; border-bottom:1px solid var(--border); font-size:.85rem; color:var(--deep); display:flex; align-items:flex-start; gap:.75rem; line-height:1.5; }
+.tip-list li:last-child { border-bottom:none; }
+.tip-list li i { color:var(--gold); margin-top:.15rem; flex-shrink:0; }
+
+/* ── MAP ── */
+#map-section { background:var(--earth); }
+.map-container { border:1px solid var(--border); border-radius:3px; overflow:hidden; height:410px; }
+.map-container iframe { width:100%; height:100%; border:0; }
+.landmark-list { list-style:none; padding:0; }
+.landmark-item { display:flex; align-items:center; gap:.9rem; padding:.85rem 0; border-bottom:1px solid var(--border); color:rgba(253,246,227,.65); font-size:.84rem; cursor:pointer; transition:color .3s; }
+.landmark-item:hover { color:var(--gold); }
+.landmark-item:last-child { border-bottom:none; }
+.landmark-num { width:26px; height:26px; background:rgba(200,150,62,.15); color:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:700; flex-shrink:0; }
+
+/* ── CONTACTS ── */
+.contact-card { background:var(--card-bg); border:1px solid var(--border); border-radius:3px; padding:1.6rem; transition:all .3s; }
+.contact-card:hover { border-color:var(--gold); }
+.contact-type { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.3rem; }
+.contact-name { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--deep); margin-bottom:.25rem; }
+.contact-num { font-size:1.25rem; font-weight:700; color:var(--saffron); }
+.contact-note { font-size:.72rem; color:var(--muted); margin-top:.25rem; }
+
+/* ── NEWSLETTER ── */
+#newsletter { background:var(--deep); }
+.nl-input { background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:2px; padding:.75rem 1.2rem; color:var(--cream); font-family:'DM Sans',sans-serif; font-size:.88rem; min-width:270px; transition:border-color .3s; }
+.nl-input::placeholder { color:rgba(253,246,227,.3); }
+.nl-input:focus { outline:none; border-color:var(--gold); }
+
+/* ── MODAL ── */
+.modal-content { background:var(--cream); border:1px solid var(--border); border-radius:3px; }
+.modal-header { border-bottom:1px solid var(--border); background:var(--deep); }
+.modal-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.5rem; }
+.btn-close { filter:invert(1); }
+
+/* ── FOOTER ── */
+footer { background:var(--deep); border-top:1px solid var(--border); padding:3.5rem 0 2rem; }
+.footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--gold); }
+.footer-desc { color:rgba(253,246,227,.38); font-size:.8rem; line-height:1.75; margin-top:.5rem; }
+.footer-heading { color:var(--cream); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; margin-bottom:1.1rem; }
+.footer-link { display:block; color:rgba(253,246,227,.45); font-size:.8rem; text-decoration:none; margin-bottom:.45rem; transition:color .3s; }
+.footer-link:hover { color:var(--gold); }
+.footer-bottom { border-top:1px solid var(--border); padding-top:1.5rem; margin-top:2.5rem; text-align:center; color:rgba(253,246,227,.28); font-size:.72rem; }
+
+/* ── REVIEW FORM ── */
+.review-form { background:rgba(26,18,8,.04); border:1px solid var(--border); border-radius:3px; padding:1.5rem; margin-top:1.5rem; }
+.review-input { width:100%; background:rgba(255,255,255,.7); border:1px solid var(--border); border-radius:2px; padding:.6rem .9rem; font-family:'DM Sans',sans-serif; font-size:.85rem; color:var(--deep); transition:border-color .3s; }
+.review-input:focus { outline:none; border-color:var(--gold); }
+.star-rating { display:flex; gap:.3rem; flex-direction:row-reverse; justify-content:flex-end; }
+.star-rating input { display:none; }
+.star-rating label { font-size:1.4rem; color:rgba(0,0,0,.2); cursor:pointer; transition:color .2s; }
+.star-rating input:checked ~ label,.star-rating label:hover,.star-rating label:hover ~ label { color:var(--gold); }
+.review-item { padding:.9rem 0; border-bottom:1px solid var(--border); }
+.review-item:last-child { border-bottom:none; }
+.review-meta { font-size:.72rem; color:var(--muted); margin-bottom:.3rem; }
+.review-text { font-size:.83rem; color:var(--deep); line-height:1.6; }
+
+/* ── TOAST ── */
+#appToast { background:var(--deep); border:1px solid var(--border); color:var(--cream); }
+
+/* ── LOADING ── */
+.skeleton { background:linear-gradient(90deg,rgba(200,150,62,.08) 25%,rgba(200,150,62,.15) 50%,rgba(200,150,62,.08) 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:3px; }
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+@media (max-width:576px) {
+  .hero-stats { gap:1.5rem; }
+  .stat-num { font-size:1.7rem; }
+  section { padding:5rem 0; }
+  .nl-input { min-width:200px; width:100%; }
+}
