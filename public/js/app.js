@@ -8,101 +8,29 @@ let activeCategory = "all";
 // ── DATA SHIM ──────────────────────────────
 // Replaces the old apiFetch and apiPost to work with local data
 async function apiFetch(url) {
-  // Simulate network delay
-  await new Promise(r => setTimeout(r, 100));
-
-  if (url === "/api/stats") {
-    const reviews = JSON.parse(localStorage.getItem("tumakuru_reviews") || "[]");
-    return {
-      places: TOURISM_DATA.places.length,
-      reviews: reviews.length,
-      foods: TOURISM_DATA.foods.length,
-      hotels: TOURISM_DATA.hotels.length,
-      events: TOURISM_DATA.events.length,
-    };
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error("Fetch error:", error);
+    throw error;
   }
-
-  if (url.includes("/api/places")) {
-    const queryString = url.includes("?") ? url.split("?")[1] : "";
-    const params = new URLSearchParams(queryString);
-    const cat = params.get("category") || "all";
-    const search = (params.get("search") || "").toLowerCase();
-    const sort = params.get("sort") || "id";
-
-    let filtered = TOURISM_DATA.places.filter(p => {
-      const pCat = (p.category || "").toLowerCase();
-      const targetCat = cat.toLowerCase();
-      
-      const matchCat = (targetCat === "all" || pCat === targetCat);
-      const matchSearch = (!search || 
-        p.name.toLowerCase().includes(search) || 
-        p.description.toLowerCase().includes(search) || 
-        pCat.includes(search));
-      return matchCat && matchSearch;
-    });
-
-    if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
-    else if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
-    else filtered.sort((a, b) => a.id - b.id);
-
-    // Inject dynamic review counts from localStorage
-    const allReviews = JSON.parse(localStorage.getItem("tumakuru_reviews") || "[]");
-    return filtered.map(p => {
-      const pReviews = allReviews.filter(r => r.place_id === p.id);
-      return { ...p, review_count: pReviews.length };
-    });
-  }
-
-  if (url.startsWith("/api/places/")) {
-    const id = parseInt(url.split("/").pop());
-    const place = TOURISM_DATA.places.find(p => p.id === id);
-    if (!place) throw new Error("Not found");
-
-    const allReviews = JSON.parse(localStorage.getItem("tumakuru_reviews") || "[]");
-    const pReviews = allReviews.filter(r => r.place_id === id).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-
-    return { 
-      ...place, 
-      reviews: pReviews, 
-      review_count: pReviews.length 
-    };
-  }
-
-  if (url === "/api/foods") return TOURISM_DATA.foods;
-
-  if (url.startsWith("/api/hotels")) {
-    const params = new URLSearchParams(url.split("?")[1]);
-    const cat = params.get("category") || "all";
-    return cat === "all" ? TOURISM_DATA.hotels : TOURISM_DATA.hotels.filter(h => h.category === cat);
-  }
-
-  if (url === "/api/contacts") return TOURISM_DATA.contacts;
-  if (url === "/api/events") return TOURISM_DATA.events;
-  if (url === "/api/itineraries") return TOURISM_DATA.itineraries;
-
-  throw new Error("404 Not Found");
 }
 
 async function apiPost(url, body) {
-  await new Promise(r => setTimeout(r, 300));
-
-  if (url === "/api/reviews") {
-    const reviews = JSON.parse(localStorage.getItem("tumakuru_reviews") || "[]");
-    const newReview = {
-      ...body,
-      id: Date.now(),
-      created_at: new Date().toISOString()
-    };
-    reviews.push(newReview);
-    localStorage.setItem("tumakuru_reviews", JSON.stringify(reviews));
-    return { success: true, message: "Review submitted!" };
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error("Post error:", error);
+    throw error;
   }
-
-  if (url === "/api/subscribe") {
-    return { success: true, message: `Subscribed ${body.email} successfully!` };
-  }
-
-  return { error: "Unknown endpoint" };
 }
 
 // ── UTILS ──────────────────────────────────
